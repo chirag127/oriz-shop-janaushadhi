@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Jan Aushadhi",
+  "path": "/shop/janaushadhi/",
+  "category": "shop",
+  "description": "Unofficial catalog of Jan Aushadhi generic medicines: search and price compare, with links to the official Kendra locator. Not a pharmacy, not medical advice.",
+  "status": "live",
+  "icon": "pill",
+  "items": [
+    { "name": "Catalog", "path": "/shop/janaushadhi/", "status": "live" },
+    { "name": "Find a Kendra", "path": "/shop/janaushadhi/kendra/", "status": "live" },
+    { "name": "About and data", "path": "/shop/janaushadhi/about/", "status": "live" }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import MedSearch from '~/components/MedSearch.tsx';
+import Notice from '~/components/Notice.astro';
+import { catalogStats } from '~/lib/stats';
+
+const base = import.meta.env.BASE_URL;
+const { count, groups } = catalogStats();
+---
+
+<BaseLayout title="Jan Aushadhi medicine price compare (unofficial)">
+  <div class="mx-auto w-full max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Jan Aushadhi medicine catalog</h1>
+    <p class="mt-2 text-lg text-muted-foreground">
+      Search {count.toLocaleString('en-IN')} generic medicines in {groups} categories and compare their MRPs. Then <a class="underline underline-offset-4" href={`${base}kendra/`}>find a Kendra</a> to buy.
+    </p>
+    <div class="mt-4"><Notice /></div>
+    <div class="mt-6"><MedSearch client:load dataUrl={`${base}meds.json`} /></div>
+    <noscript><p class="mt-4">Search needs JavaScript. The full list is in <a class="underline underline-offset-4" href={`${base}meds.json`}>meds.json</a>.</p></noscript>
+  </div>
+</BaseLayout>

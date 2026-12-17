@@ -1,0 +1,25 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Jan Aushadhi medicine price compare (unofficial)',
+  description = 'Search and compare MRPs of Jan Aushadhi generic medicines. Unofficial catalog, not a pharmacy, not medical advice.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { label: 'Catalog', href: base },
+  { label: 'Find a Kendra', href: `${base}kendra/` },
+  { label: 'About and data', href: `${base}about/` },
+  { label: 'Shop', href: '/shop/' },
+];
+---
+
+<Base title={title} description={description} siteName="ORIZ Jan Aushadhi" siteUrl="https://oriz.in" jsonLd={[]}>
+  <Header slot="header" name="ORIZ Jan Aushadhi" homeHref={base} section="Jan Aushadhi" nav={nav} />
+  <slot />
+  <Footer slot="footer" name="ORIZ Jan Aushadhi" blurb="Unofficial catalog of Jan Aushadhi generic medicines. Not a pharmacy. Not medical advice." sectionTitle="Jan Aushadhi" links={nav} toolsTitle="Jan Aushadhi" tools={[]} more={[{ label: 'Official site', href: 'https://janaushadhi.gov.in/' }]} credit="AGPL-3.0-or-later open source." />
+</Base>
