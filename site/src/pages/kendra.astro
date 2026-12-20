@@ -1,28 +1,39 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { GlobeIcon, ListIcon, MapPinIcon } from 'lucide-react';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Notice from '~/components/Notice.astro';
 
 const base = import.meta.env.BASE_URL;
-const links = [
-  { href: 'https://janaushadhi.gov.in/KendraDetails.aspx', label: 'Official Kendra locator', note: 'Search Kendras by state, district or pincode.' },
-  { href: 'https://janaushadhi.gov.in/ProductList.aspx', label: 'Official product list', note: 'The current product list and prices from PMBI.' },
-  { href: 'https://janaushadhi.gov.in/', label: 'janaushadhi.gov.in', note: 'The official Pradhan Mantri Bhartiya Janaushadhi Pariyojana site.' },
+const cards = [
+  {
+    title: 'Official Kendra locator',
+    href: 'https://janaushadhi.gov.in/KendraDetails.aspx',
+    description: 'Search Kendras by state, district or pincode.',
+    icon: MapPinIcon,
+    arrow: true,
+  },
+  {
+    title: 'Official product list',
+    href: 'https://janaushadhi.gov.in/ProductList.aspx',
+    description: 'The current product list and prices from PMBI.',
+    icon: ListIcon,
+    arrow: true,
+  },
+  {
+    title: 'janaushadhi.gov.in',
+    href: 'https://janaushadhi.gov.in/',
+    description: 'The official Pradhan Mantri Bhartiya Janaushadhi Pariyojana site.',
+    icon: GlobeIcon,
+    arrow: true,
+  },
 ];
 ---
 
 <BaseLayout title="Find a Jan Aushadhi Kendra" description="Links to the official Jan Aushadhi Kendra locator. Unofficial guide, not a pharmacy.">
-  <div class="mx-auto w-full max-w-3xl px-4 py-8">
-    <h1 class="text-3xl font-bold tracking-tight">Find a Jan Aushadhi Kendra</h1>
-    <p class="mt-2 text-lg text-muted-foreground">This site cannot sell medicines. To buy, visit a Kendra. Use the official locator below.</p>
-    <div class="mt-4"><Notice /></div>
-    <ul class="mt-6 grid gap-3">
-      {links.map((l) => (
-        <li class="rounded-lg border border-border p-4">
-          <a class="text-lg font-semibold underline underline-offset-4" href={l.href} rel="noopener noreferrer" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="mt-1 text-sm text-muted-foreground">{l.note}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="mt-6"><a class="underline underline-offset-4" href={base}>Back to the catalog</a></p>
-  </div>
+  <h1 class="text-3xl font-bold tracking-tight">Find a Jan Aushadhi Kendra</h1>
+  <p class="mt-2 text-lg text-muted-foreground">This site cannot sell medicines. To buy, visit a Kendra. Use the official locator below. These links go to the official government site.</p>
+  <div class="mt-4"><Notice /></div>
+  <div class="mt-6"><CardGrid items={cards} label="Official Jan Aushadhi links" /></div>
+  <p class="mt-6"><a class="underline underline-offset-4" href={base}>Back to the catalog</a></p>
 </BaseLayout>
