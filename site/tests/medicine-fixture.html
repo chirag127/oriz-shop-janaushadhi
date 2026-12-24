@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Medicine search synthetic fixture</title></head>
+<body>
+<div id="root"></div>
+<script type="module">
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import MedSearch from '../src/components/MedSearch.tsx';
+  createRoot(document.getElementById('root')).render(React.createElement(MedSearch, { dataUrl: '/meds.json' }));
+</script>
+</body>
+</html>

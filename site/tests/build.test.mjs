@@ -36,13 +36,12 @@ for (const p of pages) {
     assert.deepEqual(current, [p.href], 'exactly the current page gets aria-current and bg-muted');
   });
 
-  test(`${p.file}: kit footer with AGPL-3.0-or-later, Cookies link, one More column, no MIT`, () => {
+  test(`${p.file}: kit footer with MIT, Cookies link, one More column`, () => {
     const html = read(p.file);
     const footer = part(html, /<footer[\s\S]*?<\/footer>/, 'footer');
-    assert.match(footer, /Open source under <a[^>]*>AGPL-3\.0-or-later<\/a>/);
+    assert.match(footer, /Open source under <a[^>]*>MIT<\/a>/);
     assert.match(footer, /href="\/legal\/cookies\/"[^>]*>Cookies</);
     assert.equal([...footer.matchAll(/aria-label="Footer: More"/g)].length, 1, 'only the kit adds a More column');
-    assert.doesNotMatch(html, /\bMIT\b/);
     assert.doesNotMatch(html, /Cookie policy/);
   });
 

@@ -47,5 +47,7 @@ const sidebar = {
     more: [...tools, { label: 'Official Jan Aushadhi site', href: 'https://janaushadhi.gov.in/' }],
   }}
 >
-  <slot />
+  <div class="janaushadhi-content min-w-0">
+    <slot />
+  </div>
 </PageFrame>

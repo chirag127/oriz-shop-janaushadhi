@@ -1,2 +1,21 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
+
+@layer components {
+  .janaushadhi-content {
+    overflow-wrap: anywhere;
+  }
+
+  .janaushadhi-content :where(h1, h2) {
+    text-wrap: balance;
+  }
+
+  .janaushadhi-content :where(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .janaushadhi-content a:hover {
+    color: var(--primary);
+  }
+}
