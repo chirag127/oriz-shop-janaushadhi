@@ -1,6 +1,18 @@
 ---
 import '~/styles/global.css';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
+
+const footerPolicy = {
+  home: { label: 'Oriz home', href: 'https://oriz.in/' },
+  legal: [
+    { label: 'Privacy policy', href: '/legal/privacy/' },
+    { label: 'Terms of use', href: '/legal/terms/' },
+    { label: 'Cookies', href: '/legal/cookies/' },
+  ],
+  license: 'MIT',
+  sourceHref: 'https://github.com/chirag127/oriz-shop-janaushadhi',
+  copyright: 'Open source under ',
+};
 
 interface Props { title?: string; description?: string }
 const {
@@ -35,9 +47,10 @@ const sidebar = {
   siteName="ORIZ Jan Aushadhi"
   siteUrl="https://oriz.in"
   jsonLd={[]}
-  header={{ name: 'ORIZ Jan Aushadhi', homeHref: base, section: 'Jan Aushadhi', nav, tools, currentPath }}
+  header={{ name: 'ORIZ', homeHref: base, section: 'Jan Aushadhi', nav, tools, currentPath }}
   sidebar={sidebar}
   footer={{
+    ...footerPolicy,
     name: 'ORIZ Jan Aushadhi',
     blurb: 'Unofficial catalog of Jan Aushadhi generic medicines. Not a pharmacy. Not medical advice.',
     sectionTitle: 'Jan Aushadhi',
